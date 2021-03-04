@@ -33,7 +33,7 @@ SuperGMS的配置分为三类：
      如果配置为："DbFile": "database.config"  和  "SqlFile": "sqlmap.config" 则配置文件的位置在 程序发布的当前目录下的config文件夹下分别对应 database.config 和 sqlmap.config
 
 
-    ###  1、database.config 数据连接信息配置
+    ### 1、database.config 数据连接信息配置
 
         也会根据环境不同会有相应的文件如：database.config（开发环境）   database.test.config（测试环境） database.pre.config（预发布环境） database.prod.config（生产环境）他们的内容类似下面：
    
