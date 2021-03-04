@@ -17,17 +17,30 @@ HttpProxy部署方式：
       将刚发布的\bin\Debug\netcoreapp3.1\下的publish目录上传到linux的目录/root/data/project（可以建自己的名字，这里是举例）
       supervisor添加httpproxy.conf 内容如下：
 	command=/bin/bash -c "dotnet SuperGMS.HttpProxy.dll"
+
 	directory=/root/data/project/HttpProxy
+
 	stderr_logfile=/root/data/project/logs/supervisorlog/httpProxy.error.log
+
 	stdout_logfile=/root/data/project/logs/supervisorlog/httpProxy.stdout.log
+
 	user=root
+
 	stopsignal=INT
+
 	environment=ASPNETCORE_ENVIRONMENT=prod
+
 	autorestart=true
+
 	autorestart=true
+
 	startsecs=5
+
 	startretries=100000000
+
 	redirect_stderr=true
+
 	loglevel=info
+
    2、docker：
      直接修改Dockerfile 制作镜像即可，docker相关请自行百度
