@@ -27,9 +27,11 @@ SuperGMS的配置分为三类：
         "DbFile": "database.config", //数据库配置文件地址，当前运行目录下的config目录中的database.config 也可以是一个完整的http地址
 
         "SqlFile": "sqlmap.config" // sql脚本文件，路径结构同DbFile
+
      },
      
      如果配置为："DbFile": "database.config"  和  "SqlFile": "sqlmap.config" 则配置文件的位置在 程序发布的当前目录下的config文件夹下分别对应 database.config 和 sqlmap.config
+
 
     ###  1、database.config 数据连接信息配置
 
@@ -52,6 +54,7 @@ SuperGMS的配置分为三类：
          </xxx_Context>
 
         </DataBaseInfo>
+
 
 ### 2、sqlmap.config 数据库脚本文件（框架支持Dapper）
 
