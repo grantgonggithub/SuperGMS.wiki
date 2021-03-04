@@ -1,6 +1,6 @@
 SuperGMS的配置文件分为两种：
 
-一种是项目中的微服务的配置文件，这个配置文件其实是个指向配置中心的指向配置，本身没有配置内容，另外一种是真正包含配置内容的文件，下面具体说明：
+一种是项目中的微服务的配置文件，这个配置文件其实是个指向配置中心的指向配置，本身没有配置内容，它指向了第二种配置文件的地址，另外一种是真正包含配置内容的文件，可以是接口地址，也可以是可以访问的静态文件，下面具体说明：
 
 ### 一、第一种配置文件：
 
@@ -57,9 +57,9 @@ SuperGMS的配置文件分为两种：
 
 }
 
-二、第二种配置文件
+### 二、第二种配置文件
 
-真正的配置文件是配置中心的文件，内容如下所示：
+真正的配置文件是配置中心的文件，这个文件可以是接口返回的json内容，也可以是一个放在一个站点下直接可以访问的静态文件，内容如下所示：
 
 {
 
@@ -69,11 +69,11 @@ SuperGMS的配置文件分为两种：
 
       "Pool": 0,
 
-      "Ip": "192.168.7.*",
+      "Ip": "192.168.7.*", // 对于多网卡的机器，配置了一个特定的网卡段
 
       "Port": 0,
 
-      "PortList": {
+      "PortList": {   // 各个服务监听的端口
 
         "HttpProxy": 20001,
 
@@ -109,17 +109,17 @@ SuperGMS的配置文件分为两种：
 
   },
 
-  "DataBase": {
+  "DataBase": {  // 数据库配置信息
 
-    "RefFile": "true",
+    "RefFile": "true",  // 是否是指向文件
 
-    "DbFile": "database.config",
+    "DbFile": "database.config", //数据库配置文件地址，当前运行目录下的config目录中的database.config 也可以是一个完整的http地址
 
-    "SqlFile": "sqlmap.config"
+    "SqlFile": "sqlmap.config" // sql脚本文件，路径结构同DbFile
 
   },
 
-  "NLog": {
+  "NLog": {   // Nlog配置
     "autoReload": false,
     "throwConfigExceptions": true,
     "internalLogLevel": "info",
@@ -174,7 +174,7 @@ SuperGMS的配置文件分为两种：
     ]
   },
 
-  "ConstKeyValue": {
+  "ConstKeyValue": {  // 可以配置类似key-value的值，在程序中直接获取
 
     "Items": [
 
@@ -206,7 +206,7 @@ SuperGMS的配置文件分为两种：
 
   },
 
-  "RabbitMQ": {
+  "RabbitMQ": { // RabbitMQ配置
 
     "Host": [
 
@@ -230,7 +230,7 @@ SuperGMS的配置文件分为两种：
 
   },
 
-  "RedisConfig": {
+  "RedisConfig": { // redis的配置
 
     "Nodes": [
 
@@ -270,7 +270,7 @@ SuperGMS的配置文件分为两种：
 
   },
 
-  "HttpProxy": {
+  "HttpProxy": { // 网关中对外开放的服务
 
     "Items": [
 
@@ -302,13 +302,13 @@ SuperGMS的配置文件分为两种：
 
   },
 
-  "FileServer": {
+  "FileServer": { // 文件服务器配置
 
     "Items": []
 
   },
 
-  "RpcClients": {
+  "RpcClients": { //所有微服务的部署地址，静态配置不比写全，如果配置为zookeeper则不需要，服务会在启动时自动注册
 
     "Clients": [
 
